@@ -11,7 +11,7 @@ $(error "Please set DEVKITPRO in your environment. export DEVKITPRO=<path to>/de
 endif
 
 TOPDIR ?= $(CURDIR)
-include $(DEVKITPRO)/libnx/switch_rules
+include $(DEVKITPRO)/libounce/switch2_rules
 
 #---------------------------------------------------------------------------------
 # TARGET is the name of the output
@@ -46,8 +46,8 @@ include $(DEVKITPRO)/libnx/switch_rules
 #   PROGRAM=runtime           dist/renpy-runtime.nro  embedded CPython (+ Ren'Py later)
 # `make runtime` needs `make python` (static CPython in build/python/dist) first.
 PROGRAM		?=	loader
-APP_AUTHOR	:=	rpynx contributors
-APP_VERSION	:=	0.1.0
+APP_AUTHOR	:=	rpynx contributors + rpynx2 contributors
+APP_VERSION	:=	0.2.0
 DATA		:=
 PYDIST		:=	$(CURDIR)/build/python/dist
 RENPYDIST	:=	$(CURDIR)/build/renpy/dist
@@ -99,7 +99,7 @@ CFLAGS	+=	$(INCLUDE) -D__SWITCH__
 CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions
 
 ASFLAGS	:=	-g $(ARCH)
-LDFLAGS	=	-specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
+LDFLAGS	=	-specs=$(DEVKITPRO)/libounce/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
 LIBS	:= $(PROGRAM_LIBS) -lnx -lm
 

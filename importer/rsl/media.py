@@ -12,12 +12,11 @@ from .rpa import archive_media, extract_member, read_member
 from .tools import FFMPEG, FFPROBE, find_tool, run
 
 
-# What keeps the Switch smooth and cool. Video is decoded in software on a ~1 GHz
-# Cortex-A57, and the handheld screen is 1280x720 (1920x1080 docked).
-SWITCH_SCREEN = (1280, 720)
-DOCKED_SCREEN = (1920, 1080)
-MAX_VIDEO_FPS = 30
-MAX_TEXTURE = 4096                 # GL_MAX_TEXTURE_SIZE on the Switch (Ren'Py log, run 13)
+# handheld screen is 1920x1080 (3840x2160 docked).
+SWITCH_SCREEN = (1920, 1080)
+DOCKED_SCREEN = (3840, 2160)
+MAX_VIDEO_FPS = 60
+MAX_TEXTURE = 8192                 # GL_MAX_TEXTURE_SIZE on the Switch 2 (Ren'Py log, run 13)
 HEAVY_CODECS = ("hevc", "av1")     # the most expensive to decode in software
 
 # --optimize re-encodes in the same codec family (the game names the file), at

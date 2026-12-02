@@ -14,30 +14,31 @@
 #include "log.h"
 #include "ui.h"
 
-#define W 1280
-#define H 720
-#define MARGIN 48
-#define HEADER_H 76
-#define FOOTER_H 64
-#define BODY_Y (HEADER_H + 24)
-#define BODY_H (H - FOOTER_H - 16 - BODY_Y)
-#define COVER_W 220          /* portrait 2:3 like GOG box art; five per row in the grid */
-#define COVER_H 330
-#define BIG_COVER_W 300      /* detail page; the importer writes covers at this size */
-#define BIG_COVER_H 450
+/* most layout variables increased by 1.5x to account for 720p -> 1080p upgrade */
+#define W 1920
+#define H 1080
+#define MARGIN 72
+#define HEADER_H 114
+#define FOOTER_H 96
+#define BODY_Y (HEADER_H + 36)
+#define BODY_H (H - FOOTER_H - 24 - BODY_Y)
+#define COVER_W 330          /* portrait 2:3 like GOG box art; five per row in the grid */
+#define COVER_H 495
+#define BIG_COVER_W 450      /* detail page; the importer writes covers at this size */
+#define BIG_COVER_H 675
 /* The focus transition and the fade between screens. Keep them short: the
  * console draws every pixel on the CPU (hardware run 28). */
 #define FOCUS_FADE_MS 120
 #define SCREEN_FADE_MS 150
-#define COVER_MAX_PX (600 * 900)  /* larger JPEGs are not decoded: too slow on the CPU */
-#define GAP 21               /* grid: 5 * 220 + 4 * 21 = 1184, the width between the margins */
-#define ROW_GAP 28           /* row layout: the focused cover grows 12 % into this */
-#define ROW_ROOM 28
-#define ROW_Y (HEADER_H + 20)
-#define ROOM 12              /* space a focused item's outline and scale need */
+#define COVER_MAX_PX (600 * 900)  /* larger JPEGs are not decoded: never rendered above 675p; and steam library_capsule_2x outputs 900p */
+#define GAP 31               /* grid: 5 * 220 + 4 * 21 = 1184, the width between the margins */
+#define ROW_GAP 42           /* row layout: the focused cover grows 12 % into this */
+#define ROW_ROOM 42
+#define ROW_Y (HEADER_H + 30)
+#define ROOM 18              /* space a focused item's outline and scale need */
 #define RADIUS 20            /* covers: well rounded, like cards in a game store */
-#define ICON_PX 26           /* height of a button icon next to text */
-#define TEST_ICON_PX 44      /* controller test */
+#define ICON_PX 39           /* height of a button icon next to text */
+#define TEST_ICON_PX 66      /* controller test */
 
 /* OLED dark: pure black, near-black cards with a hairline edge, the accent
  * for focus. Errors are orange-red so they never read as "selected". */

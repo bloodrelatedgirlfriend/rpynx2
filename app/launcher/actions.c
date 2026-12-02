@@ -301,8 +301,8 @@ void frame(float dt)
     if (g.in.event_count || g.in.pressed_buttons || g.raw.touching)
         m.last_input = g.now;
     if (g.screen == SCR_TEST && g.raw.touching) {
-        g.in.cursor_x = g.raw.touch_x / 1280.0f;
-        g.in.cursor_y = g.raw.touch_y / 720.0f;
+        g.in.cursor_x = g.raw.touch_x / 1920.0f;
+        g.in.cursor_y = g.raw.touch_y / 1080.0f;
     }
     /* Before the event loop: a capture started by this frame's confirm press
      * must not capture that same press. A completed capture clears this

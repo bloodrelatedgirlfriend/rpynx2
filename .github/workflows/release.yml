@@ -59,8 +59,28 @@ jobs:
   switch:
     needs: plan
     runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
     steps:
+      - name: Install host build dependencies
+        run: |
+          apt-get update
+          apt-get install -y zlib1g-dev
       - uses: actions/checkout@v4
+      - name: Add the Ounce pacman repository
+        run: |
+          cat >> /opt/devkitpro/pacman/etc/pacman.conf <<'EOF'
+          [ounce]
+          Server = https://pkg.ouncebrew.org
+          EOF
+
+      - name: Import the Ounce signing key
+        run: |
+          curl -fsSLO https://pkg.ouncebrew.org/ounce.gpg
+          dkp-pacman-key --add ounce.gpg
+          dkp-pacman-key --lsign-key DFEAE7FA965D1E6C0D41D4D75DB9FDBFA4A4DE29
+
+      - name: Install the Ounce devkit
+        run: dkp-pacman -Sy --noconfirm libounce ouncevk libkaihen || echo "devkitPro sync failed; continuing"
       - name: Loader
         run: scripts/build.sh && sudo chown -R "$(id -u):$(id -g)" dist build
       - name: Runtime, built

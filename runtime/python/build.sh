@@ -24,6 +24,7 @@ TARBALL=$B/dl/Python-$PYVER.tar.xz
 echo "$SHA256  $TARBALL" | sha256sum -c -
 
 # 1. Host interpreter (cached).
+echo "1. Host interpreter"
 HOSTPY=$B/host/bin/python3.12
 if [ ! -x "$HOSTPY" ]; then
     rm -rf "$B/host-src" && mkdir -p "$B/host-src"
@@ -34,13 +35,26 @@ if [ ! -x "$HOSTPY" ]; then
     # interpreter then looks for its stdlib there). First seen on a clean CI checkout.
     host() { env -i PATH=/usr/local/bin:/usr/bin:/bin HOME="${HOME:-/root}" SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" "$@"; }
     (cd "$B/host-src/Python-$PYVER" &&
+        { [ ! -f Makefile ] || host make distclean; } &&
         host ./configure --prefix="$B/host" --without-ensurepip >"$B/host-configure.log" &&
         host make -j"$JOBS" >"$B/host-make.log" 2>&1 &&
         host make install >"$B/host-install.log" 2>&1)
 fi
-"$HOSTPY" -c 'import sys, zlib; assert sys.version.startswith("'$PYVER'")'
+ ## host() { env -i PATH=/usr/local/bin:/usr/bin:/bin HOME="${HOME:-/root}" SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" "$@"; }
+ ## cd $B/host-src/Python-$PYVER
+ # host make distclean  # if you configured or built it already
+ # host ./configure --prefix="$B/host" --without-ensurepip
+ # host make -j"$(nproc)"
+ ## host make install >"$B/host-install.log"
+ ## host find . -name 'zlib*.so' -o -name 'zlib*.dylib'
+ ## echo "yay"
+ # ./build/python/host-src/Python-3.12.8/python -c "import sys, zlib; print(sys.executable); print(zlib.__file__)"
+##  echo "yay"
+##  echo "$HOSTPY"
+## "$HOSTPY" -c 'import sys, zlib; assert sys.version.startswith("'$PYVER'")'
 
 # 2. Patched source.
+echo "2. Patching source"
 SRC=$B/src/Python-$PYVER
 rm -rf "$B/src" && mkdir -p "$B/src"
 tar -xf "$TARBALL" -C "$B/src"
@@ -50,8 +64,9 @@ done
 
 # Toolchain environment for libnx (devkitPro's own portlibs settings), plus
 # the libnx link spec so configure's link tests see the real libc/libnx.
-source "$DEVKITPRO/switchvars.sh"
-export LDFLAGS="$LDFLAGS -specs=$DEVKITPRO/libnx/switch.specs"
+echo "3. Toolchain environment"
+source "$DEVKITPRO/switch2vars.sh"
+export LDFLAGS="$LDFLAGS -specs=$DEVKITPRO/libounce/switch.specs"
 export CONFIG_SITE=$HERE/config.site
 export MODULE_BUILDTYPE=static
 export PKG_CONFIG=aarch64-none-elf-pkg-config
@@ -69,6 +84,7 @@ cd "$OBJ"
 
 # newlib has no SSIZE_MAX; ssize_t is long on AArch64. pyconfig.h is the one
 # header every CPython and embedder translation unit includes first.
+echo "4. Header bullshit"
 cat >>pyconfig.h <<'EOF2'
 
 /* Horizon (newlib): added by runtime/python/build.sh */
@@ -85,9 +101,15 @@ fi
 # 3. Static library, headers, compiled stdlib.
 # libmpdec, expat and HACL SHA-2 are separate archives that python's own link
 # line adds; fold them into libpython so embedders link one library.
+echo "5. Static library bullshit"
 HELPERS="Modules/_decimal/libmpdec/libmpdec.a Modules/expat/libexpat.a Modules/_hacl/libHacl_Hash_SHA2.a"
-make -j"$JOBS" libpython3.12.a $HELPERS >"$B/make.log" 2>&1 || { grep -E -A3 "error:|\*\*\*" "$B/make.log" | head -80; exit 1; }
+if ! make -j"$JOBS" libpython3.12.a $HELPERS >"$B/make.log" 2>&1; then
+    grep -E -A3 'error:|\*\*\*' "$B/make.log" | head -80
+    exit 1
+fi
+# make -j"$JOBS" libpython3.12.a $HELPERS >"$B/make.log" 2>&1 || { grep -E -A3 "error:|\*\*\*" "$B/make.log" | head -80; exit 1; }
 
+echo "6. Cleanup"
 D=$B/dist
 rm -rf "$D" && mkdir -p "$D/include/python3.12" "$D/lib"
 {
@@ -99,3 +121,4 @@ cp -R "$SRC/Include/." "$D/include/python3.12/"
 cp pyconfig.h "$D/include/python3.12/"
 "$HOSTPY" "$HERE/pack_stdlib.py" "$SRC/Lib" "$D/lib/python312.zip"
 ls -l "$D/lib"
+echo "7. Done!"

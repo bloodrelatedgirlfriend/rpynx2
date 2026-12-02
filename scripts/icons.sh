@@ -37,6 +37,6 @@ for pt in 16 32 128 256 512; do
     png $pt icon_${pt}x$pt
     png $((pt * 2)) icon_${pt}x$pt@2x
 done
-iconutil -c icns "$tmp/icon.iconset" -o importer/icon.icns
+# iconutil -c icns "$tmp/icon.iconset" -o importer/icon.icns
 magick "$tmp/body.png" -define icon:auto-resize=256,128,64,48,32,24,16 importer/icon.ico
-ls -l app/launcher/icon.jpg importer/icon.icns importer/icon.ico
+ls -l app/launcher/icon.jpg importer/icon.ico # importer/icon.icns importer/icon.ico

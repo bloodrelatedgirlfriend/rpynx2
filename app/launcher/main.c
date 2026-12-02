@@ -144,14 +144,14 @@ static uint32_t tick_ms(void)
 
 static lv_display_t *display_init(void)
 {
-    Result rc = framebufferCreate(&fb, nwindowGetDefault(), 1280, 720, PIXEL_FORMAT_BGRA_8888, 2);
+    Result rc = framebufferCreate(&fb, nwindowGetDefault(), 1920, 1080, PIXEL_FORMAT_BGRA_8888, 2);
     if (R_FAILED(rc) || R_FAILED(rc = framebufferMakeLinear(&fb))) {
         rsl_log("framebuffer: 0x%x", (unsigned)rc);
         return NULL;
     }
-    lv_display_t *d = lv_display_create(1280, 720);
+    lv_display_t *d = lv_display_create(1920, 1080);
     lv_display_set_color_format(d, LV_COLOR_FORMAT_XRGB8888);
-    lv_display_set_buffers_with_stride(d, fb.buf_linear, NULL, fb.stride * 720, fb.stride,
+    lv_display_set_buffers_with_stride(d, fb.buf_linear, NULL, fb.stride * 1080, fb.stride,
                                        LV_DISPLAY_RENDER_MODE_DIRECT);
     lv_display_set_flush_cb(d, flush);
     return d;
@@ -186,7 +186,7 @@ static void frame_drawn(uint64_t us)
     stats.render_us += us;
     if (us > stats.render_max_us)
         stats.render_max_us = us;
-    if (stats.area >= 1280 * 720)
+    if (stats.area >= 1920 * 1080)
         stats.full_frames++;
     if (us > SLOW_FRAME_US && may_warn(0))
         rsl_log("ui warning: a frame took %llu ms on the %s screen (%u px redrawn)",

@@ -8,7 +8,14 @@
 #   scripts/build.sh clean      any other make target
 set -eu
 cd "$(dirname "$0")/.."
-hash=$( (shasum -a 256 2>/dev/null || sha256sum) < docker/Dockerfile | cut -c1-12)
-IMAGE="rsl-build:$hash"
-docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build -t "$IMAGE" docker
-exec docker run --rm -v "$PWD":/src -w /src "$IMAGE" make -j4 "$@"
+
+if [ -n "${DEVKITPRO:-}" ] && [ -f /.dockerenv ]; then
+  # Already inside the devkitPro container (set up by the workflow): build directly
+  make -j4 "$@"
+else
+  # Local/host path: keep the original Docker-based build
+  hash=$( (shasum -a 256 2>/dev/null || sha256sum) < docker/Dockerfile | cut -c1-12)
+  IMAGE="rsl-build:$hash"
+  docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build -t "$IMAGE" docker
+  docker run --rm -v "$PWD:/build/${PWD##*/}" -w "/build/${PWD##*/}" ounce-devkit make -j4 "$@"
+fi

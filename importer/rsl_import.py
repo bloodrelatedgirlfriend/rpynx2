@@ -33,7 +33,7 @@ def main(argv=None):
     ap.add_argument("--id", help="game id (folder name); default from the title")
     ap.add_argument("--replace", action="store_true", help="update an existing export (saves are kept)")
     ap.add_argument("--optimize", action="store_true",
-                    help="re-encode videos above 30 fps at 30 fps (same size, needs FFmpeg)")
+                    help="re-encode videos above 60 fps at 60 fps (same size, needs FFmpeg)")
     ap.add_argument("--recompile", action="store_true",
                     help="Python 2 game with .rpy sources: export without .rpyc for Ren'Py 8 to recompile")
     ap.add_argument("--decompile", action="store_true",

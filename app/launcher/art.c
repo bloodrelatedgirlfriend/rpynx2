@@ -17,12 +17,12 @@
 #include "log.h"
 #include "ui.h"
 
-#define SHOT_W     1280      /* every Switch screenshot, handheld or docked */
-#define SHOT_H     720
+#define SHOT_W     1920      /* every Switch screenshot, handheld or docked */
+#define SHOT_H     1080
 #define CROP_W     (SHOT_H * 2 / 3)
 #define CROP_STEP  80
-#define COVER_OUT_W 300      /* the importer's sizes (docs/LOADER_UI.md) */
-#define COVER_OUT_H 450
+#define COVER_OUT_W 600      /* the importer's sizes (docs/LOADER_UI.md) */
+#define COVER_OUT_H 900
 
 static CapsAlbumEntry *shots;   /* the Album's screenshots, newest first */
 static int loaded = -1;         /* index in g.shot, -1 for none */
