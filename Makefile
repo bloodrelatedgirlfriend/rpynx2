@@ -47,7 +47,7 @@ include $(DEVKITPRO)/libounce/switch2_rules
 # `make runtime` needs `make python` (static CPython in build/python/dist) first.
 PROGRAM		?=	loader
 APP_AUTHOR	:=	rpynx contributors + rpynx2 contributors
-APP_VERSION	:=	0.2.0
+APP_VERSION	:=	0.2.1
 DATA		:=
 PYDIST		:=	$(CURDIR)/build/python/dist
 RENPYDIST	:=	$(CURDIR)/build/renpy/dist

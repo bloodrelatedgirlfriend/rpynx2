@@ -30,6 +30,7 @@ export JOBS=${JOBS:-4}
 mkdir -p "$B/dl"
 
 # 1. Sources.
+echo "[Ren'Py] 1/6 Sources"
 RENPYTB=$B/dl/renpy-$RENPY_VER-source.tar.bz2
 [ -f "$RENPYTB" ] || curl -fL -o "$RENPYTB" "https://www.renpy.org/dl/$RENPY_VER/renpy-$RENPY_VER-source.tar.bz2"
 echo "$RENPY_SHA256  $RENPYTB" | sha256sum -c -
@@ -52,6 +53,7 @@ CY=$B/cython-$CYTHON_VER
 # 2. Cython -> C (cached in renpy/tmp/gen3; delete it to regenerate).
 # setuplib runs RENPY_CYTHON as one executable path, and its thread pool drops
 # launch errors, so use a wrapper and check the output afterwards.
+echo "[Ren'Py] 2/6 CPython -> C"
 GEN=$B/renpy/tmp/gen3
 printf '#!/bin/sh\nexec "%s" "%s/cython.py" "$@"\n' "$HOSTPY" "$CY" >"$B/cython"
 chmod +x "$B/cython"
@@ -63,7 +65,8 @@ if [ ! -f "$GEN/renpy.text.bidi.c" ]; then
 fi
 
 # 3. Native modules.
-source "$DEVKITPRO/switchvars.sh"
+echo "[Ren'Py] 3/6 Native modules"
+source "$DEVKITPRO/switch2vars.sh"
 PKGS="sdl2 SDL2_image harfbuzz freetype2 fribidi libavformat libavcodec libavutil libswresample libswscale libpng libjpeg zlib"
 export CC=aarch64-none-elf-gcc AR=aarch64-none-elf-ar
 export CFLAGS="$CFLAGS $CPPFLAGS -I$PYINC $(aarch64-none-elf-pkg-config --cflags $PKGS)"
@@ -74,19 +77,28 @@ cp "$B/obj/librenpy.a" "$D/lib/"
 aarch64-none-elf-pkg-config --libs $PKGS >"$D/lib/librenpy.deps"
 
 # 4. Python side (pure-Python engine, common/ scripts, compatibility overlay).
+echo "[Ren'Py] 4/6 Python stuff"
 SDKTB=$B/dl/renpy-$RENPY_VER-sdkarm.tar.bz2
+echo "[Ren'Py] 4.1/6 Python stuff"
 [ -f "$SDKTB" ] || curl -fL -o "$SDKTB" "https://www.renpy.org/dl/$RENPY_VER/renpy-$RENPY_VER-sdkarm.tar.bz2"
+echo "[Ren'Py] 4.2/6 Python stuff"
 echo "$SDK_SHA256  $SDKTB" | sha256sum -c -
+echo "[Ren'Py] 4.3/6 Python stuff"
 SDKCOMMON=$B/sdk/renpy-$RENPY_VER-sdkarm/renpy/common
+echo "[Ren'Py] 4.4/6 Python stuff"
 [ -d "$SDKCOMMON" ] || { mkdir -p "$B/sdk" && tar -xjf "$SDKTB" -C "$B/sdk" "renpy-$RENPY_VER-sdkarm/renpy/common"; }
+echo "[Ren'Py] 4.5/6 Python stuff"
 "$HOSTPY" "$HERE/stage_engine.py" "$B/renpy" "$SDKCOMMON" "$D/renpy-base" \
     "$TOP/runtime/compatibility" "$HERE/boot"
+echo "[Ren'Py] 4.6/6 Python stuff"
 "$HOSTPY" "$HERE/make_cursor.py" "$D/renpy-base/renpy/common/_rsl_cursor.png"
+echo "[Ren'Py] 4/6 Python stuff"
 
 # Third-party pure-Python packages Ren'Py imports (ecdsa and six at start-up;
 # rsa, requests and its dependencies for updates/downloads). Taken as
 # compiled .pyc from the verified official SDK, the set Ren'Py 8.5.3 is
 # tested with (CPython 3.12 bytecode). Licences: see runtime/renpy/README.md.
+echo "[Ren'Py] 5/6 Third party python imports"
 SDKLIB="renpy-$RENPY_VER-sdkarm/lib/python3.12"
 EXTRA="ecdsa six.pyc rsa pyasn1 requests urllib3 idna chardet certifi socks.pyc"
 rm -rf "$B/sdklib" && mkdir -p "$B/sdklib"
@@ -98,6 +110,9 @@ echo "added SDK packages: $EXTRA"
 # The SDK's fonts (Source Han Sans Lite for Chinese/Japanese/Korean, Vazirmatn; SIL OFL 1.1).
 # Games copied straight from the SDK (The Question, the Tutorial) add renpy_base/sdk-fonts
 # to their search path; without it their preferences screen stopped the game (run 25).
+echo "[Ren'Py] 6/6 SDK font imports"
 tar -xjf "$SDKTB" -C "$B/sdklib" "renpy-$RENPY_VER-sdkarm/sdk-fonts"
 rm -rf "$D/renpy-base/sdk-fonts" && cp -R "$B/sdklib/renpy-$RENPY_VER-sdkarm/sdk-fonts" "$D/renpy-base/"
 ls -l "$D/lib"
+echo "[Ren'Py] Done."
+
