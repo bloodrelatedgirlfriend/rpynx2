@@ -46,7 +46,7 @@ include $(DEVKITPRO)/libounce/switch2_rules
 #   PROGRAM=runtime           dist/renpy-runtime.nro  embedded CPython (+ Ren'Py later)
 # `make runtime` needs `make python` (static CPython in build/python/dist) first.
 PROGRAM		?=	loader
-APP_AUTHOR	:=	rpynx contributors + rpynx2 contributors
+APP_AUTHOR	:=	rpynx contributors + bloodrelatedgirlfriend
 APP_VERSION	:=	0.2.1
 DATA		:=
 PYDIST		:=	$(CURDIR)/build/python/dist
@@ -76,7 +76,7 @@ SOURCES		:=	app/launcher app/ui app/diagnostics platform/input platform/filesyst
 INCLUDES	:=	app/launcher app/ui app/diagnostics platform/input platform/filesystem platform/transfer \
 			third_party/cjson \
 			third_party/lvgl build/lvgl/lvgl
-APP_TITLE	:=	rpynx
+APP_TITLE	:=	rpynx2
 # Homebrew Menu icon, made by scripts/icons.sh.
 ICON		:=	app/launcher/icon.jpg
 # LVGL (docs/LOADER_UI.md), built as a library by the `lvgl` target below.
