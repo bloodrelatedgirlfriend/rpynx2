@@ -25,20 +25,21 @@
 #include "procinfo.h"
 #include "ui.h"
 
-#define FRAME_MS     16       /* input poll; nothing is drawn unless something changed */
+#define FRAME_MS     8       /* input poll; nothing is drawn unless something changed */
 #define SUMMARY_MS   60000
 #define SLOW_FRAME_US 33000
 
 loader_state g;               /* shared with app/ui */
 struct launcher m;
 static Framebuffer fb;
+static bool isHandheld;
 
 /* "ui" lines in loader.log (docs/LOADER_UI.md, "Light on the Switch"). */
 static struct {
     uint64_t start;
     uint32_t flushes, area, last_summary, warned_at[3], lvgl_lines;
     uint32_t frames, full_frames, frames_total;
-    uint64_t render_us, render_max_us;
+    uint64_t render_us, render_min_us, render_max_us;
     rsl_telemetry telemetry;
 } stats;
 
@@ -186,6 +187,8 @@ static void frame_drawn(uint64_t us)
     stats.render_us += us;
     if (us > stats.render_max_us)
         stats.render_max_us = us;
+    if (us < stats.render_min_us)
+        stats.render_min_us = us;
     if (stats.area >= 1920 * 1080)
         stats.full_frames++;
     if (us > SLOW_FRAME_US && may_warn(0))
@@ -203,12 +206,13 @@ static void summary(void)
     int decoded, failed;
     rsl_telemetry_line(&stats.telemetry, t, sizeof t);
     ui_cover_counts(&decoded, &failed);
-    rsl_log("ui 60 s: %u frames, render avg %.1f ms max %.1f ms, %u full-screen; %s; heap %u KiB in use, "
+    rsl_log("ui 60 s: %u frames, render avg %.1f ms min %.1f ms max %.1f ms, %u full-screen; %s; heap %u KiB in use, "
             "%u KiB peak; covers %d decoded, %d failed", (unsigned)stats.frames,
-            stats.frames ? (double)stats.render_us / stats.frames / 1000.0 : 0.0, (double)stats.render_max_us / 1000.0,
+            stats.frames ? (double)stats.render_us / stats.frames / 1000.0 : 0.0, (double)stats.render_min_us / 1000.0, (double)stats.render_max_us / 1000.0,
             (unsigned)stats.full_frames, t, heap_kib(false), heap_kib(true), decoded, failed);
     stats.frames = stats.full_frames = 0;
     stats.render_us = stats.render_max_us = 0;
+    stats.render_min_us = 1000000000;
     stats.last_summary = g.now;
 }
 
@@ -229,6 +233,7 @@ int main(int argc, char **argv)
     /* argv[0] is our own path when started from the Homebrew Menu. */
     snprintf(m.self_path, sizeof m.self_path, "%s",
              argc > 0 && strncmp(argv[0], "sdmc:/", 6) == 0 ? argv[0] : ROOT "/renpy-loader.nro");
+    stats.render_min_us = 1000000000;
 
     g.sd_ok = rsl_mkdirs(ROOT "/logs") && rsl_mkdirs(CTRL_DIR "/games") && rsl_mkdirs(GAMES_DIR);
     rsl_log_open(ROOT "/logs/loader.log");
@@ -326,10 +331,20 @@ int main(int argc, char **argv)
         if (g.now - stats.last_summary >= SUMMARY_MS)
             summary();
 
+        bool _isHandheld = appletGetOperationMode() != AppletOperationMode_Console;
+        // if (isHandheld != _isHandheld) {
+            // docked/handheld changed
+        // }
+        isHandheld = _isHandheld;
+
+        // shitty 120hz 120fps support in handheld
         uint32_t spent = now_ms() - g.now;
-        if (spent < FRAME_MS)
-            svcSleepThread((u64)(FRAME_MS - spent) * 1000000ULL);
-    }
+        if (_isHandheld) {
+            if (spent < FRAME_MS * 2)
+                svcSleepThread((u64)(FRAME_MS * 2 - spent) * 1000000ULL);
+        } else {
+            if (spent < FRAME_MS)
+                svcSleepThread((u64)(FRAME_MS - spent) * 1000000ULL); }}
 
     close_ftp();   /* closed from HOME on its page */
     int decoded, failed;

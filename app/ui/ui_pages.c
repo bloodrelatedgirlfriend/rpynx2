@@ -329,7 +329,7 @@ static void build_arrived(lv_obj_t *s)
 void build_ftp(lv_obj_t *s)
 {
     bool on = g.ftp_addr[0];
-    lv_obj_t *c = card(s, NULL, MARGIN, BODY_Y, W - 2 * MARGIN, LV_SIZE_CONTENT);
+    lv_obj_t *c = card(s, NULL, MARGIN / ELEMENT_SCALE, BODY_Y / ELEMENT_SCALE, (W - 2 * MARGIN) / ELEMENT_SCALE, LV_SIZE_CONTENT / ELEMENT_SCALE);
     lv_obj_set_style_pad_row(c, 12, 0);
     label(c, f_m, DIM, "Address for the importer");
     label(c, f_hero, on ? TEXT : RED, on ? g.ftp_addr : "No Wi-Fi");
@@ -344,11 +344,11 @@ void build_ftp(lv_obj_t *s)
     u.ftp_game = label(fact(c, "Game"), f_m, TEXT, "");
     lv_obj_t *v = fact(c, "Progress");
     lv_obj_set_flex_align(v, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
-    u.ftp_bar = meter(v, 600);
-    lv_bar_set_range(u.ftp_bar, 0, 1000);
+    u.ftp_bar = meter(v, 600 / ELEMENT_SCALE);
+    lv_bar_set_range(u.ftp_bar, 0, 1000 / ELEMENT_SCALE);
     u.ftp_progress = label(v, f_m, TEXT, "");
     u.ftp_file = label(fact(c, "File"), f_m, TEXT, "");
-    lv_obj_set_width(u.ftp_file, 900);
+    lv_obj_set_width(u.ftp_file, 900 / ELEMENT_SCALE);
     lv_label_set_long_mode(u.ftp_file, LV_LABEL_LONG_MODE_DOTS);
     u.ftp_count = label(fact(c, "In all"), f_m, TEXT, "");
     build_arrived(s);

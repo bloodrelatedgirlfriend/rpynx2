@@ -49,7 +49,7 @@ lv_obj_t *flex(lv_obj_t *parent, lv_flex_flow_t flow, int gap)
     lv_flex_align_t cross = flow & LV_FLEX_COLUMN ? LV_FLEX_ALIGN_START : LV_FLEX_ALIGN_CENTER;
     lv_obj_set_flex_flow(o, flow);
     lv_obj_set_flex_align(o, LV_FLEX_ALIGN_START, cross, cross);
-    lv_obj_set_style_pad_gap(o, gap, 0);
+    lv_obj_set_style_pad_gap(o, gap * ELEMENT_SCALE, 0);
     return o;
 }
 
@@ -75,8 +75,8 @@ lv_obj_t *para(lv_obj_t *parent, const lv_font_t *font, uint32_t color, const ch
 lv_obj_t *shape(lv_obj_t *parent, int x, int y, int w, int h, uint32_t color, lv_opa_t opa, int radius)
 {
     lv_obj_t *o = box(parent);
-    lv_obj_set_pos(o, x, y);
-    lv_obj_set_size(o, w, h);
+    lv_obj_set_pos(o, x * ELEMENT_SCALE, y * ELEMENT_SCALE);
+    lv_obj_set_size(o, w * ELEMENT_SCALE, h * ELEMENT_SCALE);
     lv_obj_set_style_bg_color(o, lv_color_hex(color), 0);
     lv_obj_set_style_bg_opa(o, opa, 0);
     lv_obj_set_style_radius(o, radius, 0);
@@ -107,7 +107,7 @@ void set_textf(lv_obj_t *l, const char *fmt, ...)
 lv_obj_t *meter(lv_obj_t *parent, int w)
 {
     lv_obj_t *b = lv_bar_create(parent);
-    lv_obj_set_size(b, w, 10);
+    lv_obj_set_size(b, w * ELEMENT_SCALE, 10 * ELEMENT_SCALE);
     lv_obj_set_style_radius(b, 5, LV_PART_MAIN);
     lv_obj_set_style_radius(b, 5, LV_PART_INDICATOR);
     lv_obj_set_style_bg_color(b, lv_color_hex(SURFACE_HI), LV_PART_MAIN);
@@ -150,7 +150,7 @@ lv_obj_t *button(lv_obj_t *parent, const char *text, int width)
     lv_obj_add_style(b, &st_button, 0);
     focusable(b, NULL);
     lv_obj_add_style(b, &st_focus_fill, LV_STATE_FOCUSED);
-    lv_obj_set_width(b, width);
+    lv_obj_set_width(b, width * ELEMENT_SCALE);
     return b;
 }
 
@@ -158,8 +158,8 @@ lv_obj_t *card(lv_obj_t *parent, const char *title, int x, int y, int w, int h)
 {
     lv_obj_t *c = flex(parent, LV_FLEX_FLOW_COLUMN, 12);
     lv_obj_add_style(c, &st_card, 0);
-    lv_obj_set_pos(c, x, y);
-    lv_obj_set_size(c, w, h);
+    lv_obj_set_pos(c, x * ELEMENT_SCALE, y * ELEMENT_SCALE);
+    lv_obj_set_size(c, w * ELEMENT_SCALE, h * ELEMENT_SCALE);
     if (title)
         label(c, f_s, DIM, title);
     return c;
@@ -242,7 +242,7 @@ lv_obj_t *dialog_card(lv_obj_t *s)
     lv_obj_t *c = flex(u.dialog, LV_FLEX_FLOW_COLUMN, 18);
     lv_obj_add_style(c, &st_card, 0);
     lv_obj_set_style_pad_all(c, 32, 0);
-    lv_obj_set_width(c, 700);
+    lv_obj_set_width(c, 700 * ELEMENT_SCALE);
     lv_obj_center(c);
     lv_obj_set_clickable(c, true);   /* a tap on the card is not one beside it */
     lv_obj_set_click_focusable(c, false);

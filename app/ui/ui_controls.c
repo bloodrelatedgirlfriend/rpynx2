@@ -100,7 +100,7 @@ static void stick(lv_obj_t *parent, const char *name, int s, int x)
 {
     lv_obj_t *col = flex(parent, LV_FLEX_FLOW_COLUMN, 8);
     lv_obj_set_flex_align(col, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
-    lv_obj_set_pos(col, x, 0);
+    lv_obj_set_pos(col, x * ELEMENT_SCALE, 0);
     lv_obj_set_width(col, 180);
     label(col, f_s, DIM, name);
     lv_obj_t *ring = box(col);
@@ -127,9 +127,9 @@ static const struct { int8_t b; int16_t x, y; } pad_map[] = {
 void build_test(lv_obj_t *s)
 {
     u.pad = pill(u.chips, ACCENT, "");
-    lv_obj_t *c = card(s, NULL, MARGIN, BODY_Y, W - 2 * MARGIN, 290);
+    lv_obj_t *c = card(s, NULL, MARGIN / ELEMENT_SCALE, BODY_Y / ELEMENT_SCALE, (W - 2 * MARGIN) / ELEMENT_SCALE, 290 / ELEMENT_SCALE);
     lv_obj_set_layout(c, LV_LAYOUT_NONE);
-    lv_obj_set_style_pad_all(c, 16, 0);
+    lv_obj_set_style_pad_all(c, 16 / ELEMENT_SCALE, 0);
     for (size_t k = 0; k < sizeof pad_map / sizeof pad_map[0]; k++) {
         int b = pad_map[k].b;
         lv_obj_t *o;
@@ -137,23 +137,23 @@ void build_test(lv_obj_t *s)
             o = label(c, f_icon_big, DIM, icon[b]);
             lv_obj_add_style(o, &st_icon_on, LV_STATE_CHECKED);
         } else {
-            o = toggle(c, glyph(&g.in.cfg, b), 60);
+            o = toggle(c, glyph(&g.in.cfg, b), 60 / ELEMENT_SCALE);
         }
         lv_obj_set_pos(o, pad_map[k].x, pad_map[k].y);
         u.btn[b] = o;
     }
-    stick(c, "Left stick", 0, 400);
-    stick(c, "Right stick", 1, 620);
+    stick(c, "Left stick", 0, 400 / ELEMENT_SCALE);
+    stick(c, "Right stick", 1, 620 / ELEMENT_SCALE);
 
     int y = BODY_Y + 306, h = BODY_H - 306;
-    c = card(s, "Actions", MARGIN, y, 760, h);
-    lv_obj_set_style_pad_all(c, 16, 0);
-    lv_obj_t *wrap = flex(c, LV_FLEX_FLOW_ROW_WRAP, 6);
+    c = card(s, "Actions", MARGIN / ELEMENT_SCALE, y / ELEMENT_SCALE, 760 / ELEMENT_SCALE, h / ELEMENT_SCALE);
+    lv_obj_set_style_pad_all(c, 16 / ELEMENT_SCALE, 0);
+    lv_obj_t *wrap = flex(c, LV_FLEX_FLOW_ROW_WRAP / ELEMENT_SCALE, 6 / ELEMENT_SCALE);
     lv_obj_set_width(wrap, lv_pct(100));
     for (int a = 0; a < RSL_ACT_COUNT; a++)
-        u.act[a] = toggle(wrap, action_short[a], 176);
-    c = card(s, NULL, MARGIN + 776, y, W - 2 * MARGIN - 776, h);
-    lv_obj_set_style_pad_all(c, 16, 0);
+        u.act[a] = toggle(wrap, action_short[a], 176 / ELEMENT_SCALE);
+    c = card(s, NULL, (MARGIN + 776) / ELEMENT_SCALE, y / ELEMENT_SCALE, (W - 2 * MARGIN - 776) / ELEMENT_SCALE, h / ELEMENT_SCALE);
+    lv_obj_set_style_pad_all(c, 16 / ELEMENT_SCALE, 0);
     u.events = label(c, f_s, TEXT, "");
 }
 
@@ -192,17 +192,17 @@ void update_test(void)
 void build_diag(lv_obj_t *s)
 {
     pill(u.chips, DIM, "Version " RSL_VERSION);
-    lv_obj_t *left = flex(s, LV_FLEX_FLOW_COLUMN, 24);
+    lv_obj_t *left = flex(s, LV_FLEX_FLOW_COLUMN / ELEMENT_SCALE, 24 / ELEMENT_SCALE);
     lv_obj_set_pos(left, MARGIN, BODY_Y);
     make_room(left);
-    lv_obj_t *c = card(left, NULL, 0, 0, 600, LV_SIZE_CONTENT);
-    lv_obj_set_style_pad_row(c, 14, 0);
+    lv_obj_t *c = card(left, NULL, 0, 0, 600 / ELEMENT_SCALE, LV_SIZE_CONTENT / ELEMENT_SCALE);
+    lv_obj_set_style_pad_row(c, 14 / ELEMENT_SCALE, 0);
     label(fact(c, "Applet"), f_m, TEXT, g.applet_type);
     if (!g.full_memory)
         label(c, f_s, AMBER, "Games need full memory: hold R while starting an installed game.");
     label(fact(c, "Display"), f_m, TEXT, g.mode);
     lv_obj_t *v = fact(c, "Memory");
-    u.mem_bar = meter(v, 180);
+    u.mem_bar = meter(v, 180 / ELEMENT_SCALE);
     u.mem_text = label(v, f_m, TEXT, "");
     v = fact(c, "SD folder");
     pill(v, g.sd_ok ? GREEN : RED, g.sd_ok ? "Writable" : "Not writable");
@@ -215,11 +215,11 @@ void build_diag(lv_obj_t *s)
     pill(v, g.runtime_found ? GREEN : RED, g.runtime_found ? "Found" : "Missing");
     label(v, f_s, DIM, "runtimes/renpy-runtime.nro");
 
-    u.items[0] = button(left, "Run Python self-test", 600);
+    u.items[0] = button(left, "Run Python self-test", 600 / ELEMENT_SCALE);
     u.count = 1;
 
-    c = card(s, "Recent log  (logs/loader.log)", 680, BODY_Y, W - MARGIN - 680, BODY_H);
-    lv_obj_set_style_pad_row(c, 6, 0);
+    c = card(s, "Recent log  (logs/loader.log)", 680 / ELEMENT_SCALE, BODY_Y / ELEMENT_SCALE, (W - MARGIN - 680) / ELEMENT_SCALE, BODY_H / ELEMENT_SCALE);
+    lv_obj_set_style_pad_row(c, 6 / ELEMENT_SCALE, 0);
     for (int i = 0; i < RSL_LOG_KEEP; i++) {
         u.log[i] = label(c, f_s, TEXT, "");
         lv_obj_set_width(u.log[i], lv_pct(100));

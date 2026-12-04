@@ -22,7 +22,7 @@ static void build_dialog(lv_obj_t *s)
     para(c, f_m, TEXT, text);
     lv_obj_t *row = flex(c, LV_FLEX_FLOW_ROW, 20);
     make_room(row);
-    u.dialog_btn[0] = button(row, "OK", 240);
+    u.dialog_btn[0] = button(row, "OK", 240 * ELEMENT_SCALE);
     u.dialog_n = 1;
     hints(flex(c, LV_FLEX_FLOW_ROW, 28), HINTS(dialog_hints));
 }
@@ -85,9 +85,9 @@ void build_detail(lv_obj_t *s)
     /* Bottom right, whatever the length of the facts: the buttons, Launch last. */
     lv_obj_t *row = flex(s, LV_FLEX_FLOW_ROW, 20);
     make_room(row);
-    u.items[DETAIL_PICTURE] = button(row, "Change picture", 240);
-    u.items[DETAIL_CONTROLS] = button(row, "Controls for this game", 300);
-    u.items[DETAIL_LAUNCH] = play_button(row, problem[0] ? "Can't launch" : "Launch", 240);
+    u.items[DETAIL_PICTURE] = button(row, "Change picture", 240 * ELEMENT_SCALE);
+    u.items[DETAIL_CONTROLS] = button(row, "Controls for this game", 300 * ELEMENT_SCALE);
+    u.items[DETAIL_LAUNCH] = play_button(row, problem[0] ? "Can't launch" : "Launch", 240 * ELEMENT_SCALE);
     if (problem[0]) {   /* dim even when focused */
         lv_obj_set_style_text_color(u.items[DETAIL_LAUNCH], lv_color_hex(DIM), 0);
         lv_obj_set_style_text_color(u.items[DETAIL_LAUNCH], lv_color_hex(DIM), LV_STATE_FOCUSED);

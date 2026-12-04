@@ -39,25 +39,25 @@ void side_menu(lv_obj_t *s, const char *title, const char *const (*text)[2], int
     u.menu_panel = p;
     lv_obj_add_style(p, &st_card, 0);
     lv_obj_set_style_radius(p, 0, 0);
-    lv_obj_set_style_pad_hor(p, 28 - ROOM, 0);
-    lv_obj_set_style_pad_ver(p, 24, 0);
-    lv_obj_set_size(p, 460, H);
+    lv_obj_set_style_pad_hor(p, (28 - ROOM) * ELEMENT_SCALE, 0);
+    lv_obj_set_style_pad_ver(p, 24 * ELEMENT_SCALE, 0);
+    lv_obj_set_size(p, 460 * ELEMENT_SCALE, H * ELEMENT_SCALE);
     lv_obj_align(p, LV_ALIGN_TOP_RIGHT, 0, 0);
     lv_obj_set_clickable(p, true);   /* a tap on the panel is not one beside it */
     lv_obj_set_click_focusable(p, false);
-    lv_obj_set_style_pad_hor(label(p, f_l, TEXT, title), ROOM, 0);
+    lv_obj_set_style_pad_hor(label(p, f_l, TEXT, title), ROOM * ELEMENT_SCALE, 0);
     /* The items scroll when they do not fit (the console's font is taller);
      * the help stays at the bottom under a rule. */
-    lv_obj_t *list = flex(p, LV_FLEX_FLOW_COLUMN, 4);
+    lv_obj_t *list = flex(p, LV_FLEX_FLOW_COLUMN * ELEMENT_SCALE, 4 * ELEMENT_SCALE);
     lv_obj_set_width(list, lv_pct(100));
-    lv_obj_set_flex_grow(list, 1);
+    lv_obj_set_flex_grow(list, 1 * ELEMENT_SCALE);
     scrolls(list, LV_DIR_VER);
-    lv_obj_set_style_pad_all(list, ROOM, 0);   /* the focus outline */
+    lv_obj_set_style_pad_all(list, ROOM * ELEMENT_SCALE, 0);   /* the focus outline */
     for (int i = 0; i < n; i++) {
-        lv_obj_t *row = flex(list, LV_FLEX_FLOW_COLUMN, 4);
+        lv_obj_t *row = flex(list, LV_FLEX_FLOW_COLUMN * ELEMENT_SCALE, 4 * ELEMENT_SCALE);
         lv_obj_set_width(row, lv_pct(100));
         lv_obj_add_style(row, &st_row, 0);
-        lv_obj_set_style_pad_ver(row, 7, 0);
+        lv_obj_set_style_pad_ver(row, 7 * ELEMENT_SCALE, 0);
         focusable(row, NULL);
         lv_obj_add_style(row, &st_focus_fill, LV_STATE_FOCUSED);
         focus_text(row, label(row, f_m, TEXT, text[i][0]));
@@ -68,13 +68,13 @@ void side_menu(lv_obj_t *s, const char *title, const char *const (*text)[2], int
     }
     lv_obj_t *foot = box(p);
     lv_obj_set_width(foot, lv_pct(100));
-    lv_obj_set_style_pad_hor(foot, ROOM, 0);
-    lv_obj_t *bar = flex(foot, LV_FLEX_FLOW_ROW, 28);
+    lv_obj_set_style_pad_hor(foot, ROOM * ELEMENT_SCALE, 0);
+    lv_obj_t *bar = flex(foot, LV_FLEX_FLOW_ROW * ELEMENT_SCALE, 28 * ELEMENT_SCALE);
     lv_obj_set_width(bar, lv_pct(100));
-    lv_obj_set_style_border_side(bar, LV_BORDER_SIDE_TOP, 0);
-    lv_obj_set_style_border_width(bar, 1, 0);
+    lv_obj_set_style_border_side(bar, LV_BORDER_SIDE_TOP * ELEMENT_SCALE, 0);
+    lv_obj_set_style_border_width(bar, 1 * ELEMENT_SCALE, 0);
     lv_obj_set_style_border_color(bar, lv_color_hex(LINE), 0);
-    lv_obj_set_style_pad_top(bar, 20, 0);
+    lv_obj_set_style_pad_top(bar, 20 * ELEMENT_SCALE, 0);
     hints(bar, HINTS(menu_hints));
 }
 

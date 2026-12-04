@@ -121,11 +121,11 @@ void set_accent(void)
  * chips, the host), then every shared style. */
 void style_init(const void *ttf, size_t ttf_len, const void *icons, size_t icons_len)
 {
-    f_s = font(ttf, ttf_len, 18);
-    f_m = font(ttf, ttf_len, 22);
-    f_l = font(ttf, ttf_len, 28);
-    f_xl = font(ttf, ttf_len, 36);
-    f_hero = font(ttf, ttf_len, 48);
+    f_s = font(ttf, ttf_len, 18 * FONT_SCALE);
+    f_m = font(ttf, ttf_len, 22 * FONT_SCALE);
+    f_l = font(ttf, ttf_len, 28 * FONT_SCALE);
+    f_xl = font(ttf, ttf_len, 36 * FONT_SCALE);
+    f_hero = font(ttf, ttf_len, 48 * FONT_SCALE);
     if (icons && (f_icon = icon_font(icons, icons_len, ICON_PX))) {
         f_icon_big = icon_font(icons, icons_len, TEST_ICON_PX);
         for (int b = 0; b < RSL_BTN_NAV_UP; b++)

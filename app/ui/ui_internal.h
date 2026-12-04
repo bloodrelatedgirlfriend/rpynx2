@@ -15,6 +15,8 @@
 #include "ui.h"
 
 /* most layout variables increased by 1.5x to account for 720p -> 1080p upgrade */
+#define FONT_SCALE 1.25
+#define ELEMENT_SCALE 1.5
 #define W 1920
 #define H 1080
 #define MARGIN 72
