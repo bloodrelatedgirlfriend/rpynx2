@@ -170,12 +170,12 @@ jobs:
           
           | File | Description | Produced |
           |---|---|---|
-          | `renpy-loader.nro` | The loader, to `switch/renpy-loader/` on the SD card | built from this tag |
-          | `renpy-runtime.nro` | Python and Ren'Py, to `switch/renpy-loader/runtimes/` | built from this tag |
-          | `rpynx-importer-windows.exe` | The importer for Windows | built from this tag |
-          | `rpynx-importer-macos-arm64.dmg` | The importer for Macs with Apple silicon | built from this tag |
-          | `rpynx-importer-python.zip` | The importer as Python, for Linux and Intel Macs: `python3 rsl_import.py` | built from this tag |
-          | `SHA256SUMS.txt` | Checksums of these files | |
+          | \`renpy-loader.nro\` | The loader, to \`switch/renpy-loader/\` on the SD card | built from this tag |
+          | \`renpy-runtime.nro\` | Python and Ren'Py, to \`switch/renpy-loader/runtimes/\` | $(from "${{ needs.plan.outputs.runtime }}") |
+          | \`rpynx-importer-windows.exe\` | The importer for Windows | $(from "${{ needs.plan.outputs.importer }}") |
+          | \`rpynx-importer-macos-arm64.dmg\` | The importer for Macs with Apple silicon | $(from "${{ needs.plan.outputs.importer }}") |
+          | \`rpynx-importer-python.zip\` | The importer as Python, for Linux and Intel Macs: \`python3 rsl_import.py\` | $(from "${{ needs.plan.outputs.importer }}") |
+          | \`SHA256SUMS.txt\` | Checksums of these files | |
           
           The importer apps are not signed: macOS asks to confirm (right-click, Open), Windows shows SmartScreen (More info, Run anyway).
           
