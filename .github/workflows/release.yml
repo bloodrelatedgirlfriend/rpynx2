@@ -164,19 +164,21 @@ jobs:
           prev="${{ needs.plan.outputs.prev }}"
           from() { [ "$1" = build ] && echo "built from this tag" || echo "the same file as $prev"; }
           cat > notes.md <<EOF
-          Install: https://rpynx.nixentric.com/getting-started/install/ · What changed: https://rpynx.nixentric.com/changelog/
-
-          | File | What | In this release |
+          ## Experimental port of rpynx for Switch 2
+          Import and play Ren'Py games on Switch 2 using kaiHEN.
+          Note that you cannot use the in-game quit functionality right now without a crash.
+          
+          | File | Description | Produced |
           |---|---|---|
-          | \`renpy-loader.nro\` | The loader, to \`switch/renpy-loader/\` on the SD card | built from this tag |
-          | \`renpy-runtime.nro\` | Python and Ren'Py, to \`switch/renpy-loader/runtimes/\` | $(from "${{ needs.plan.outputs.runtime }}") |
-          | \`rpynx-importer-windows.exe\` | The importer for Windows | $(from "${{ needs.plan.outputs.importer }}") |
-          | \`rpynx-importer-macos-arm64.dmg\` | The importer for Macs with Apple silicon | $(from "${{ needs.plan.outputs.importer }}") |
-          | \`rpynx-importer-python.zip\` | The importer as Python, for Linux and Intel Macs: \`python3 rsl_import.py\` | $(from "${{ needs.plan.outputs.importer }}") |
-          | \`SHA256SUMS.txt\` | Checksums of these files | |
-
+          | `renpy-loader.nro` | The loader, to `switch/renpy-loader/` on the SD card | built from this tag |
+          | `renpy-runtime.nro` | Python and Ren'Py, to `switch/renpy-loader/runtimes/` | built from this tag |
+          | `rpynx-importer-windows.exe` | The importer for Windows | built from this tag |
+          | `rpynx-importer-macos-arm64.dmg` | The importer for Macs with Apple silicon | built from this tag |
+          | `rpynx-importer-python.zip` | The importer as Python, for Linux and Intel Macs: `python3 rsl_import.py` | built from this tag |
+          | `SHA256SUMS.txt` | Checksums of these files | |
+          
           The importer apps are not signed: macOS asks to confirm (right-click, Open), Windows shows SmartScreen (More info, Run anyway).
-
-          \`renpy-runtime.nro\` statically links devkitPro's switch-ffmpeg 7.1, built with \`--enable-gpl\`, so the runtime as a whole is under the GPL (version 2 or later). Its source: this repository at this tag (the source archives below), built in the pinned devkitPro image (\`docker/Dockerfile\`); FFmpeg's source is attached (\`$FFMPEG.tar.xz\`), and devkitPro's build recipe is https://github.com/devkitPro/pacman-packages/tree/master/switch/ffmpeg.
+          
+          `renpy-runtime.nro` statically links devkitPro's switch-ffmpeg 7.1, built with `--enable-gpl`, so the runtime as a whole is under the GPL (version 2 or later). Its source: this repository at this tag (the source archives below), built in the pinned devkitPro image (`docker/Dockerfile`); FFmpeg's source is attached (`ffmpeg-7.1.tar.xz`), and devkitPro's build recipe is https://github.com/devkitPro/pacman-packages/tree/master/switch/ffmpeg.
           EOF
       - run: gh release create "$GITHUB_REF_NAME" assets/* --repo "$GITHUB_REPOSITORY" --title "rpynx ${GITHUB_REF_NAME#v}" --notes-file notes.md
