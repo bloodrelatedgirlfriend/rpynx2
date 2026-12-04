@@ -6,7 +6,8 @@
 
 <p align="center">
   <b>Play Ren'Py games on Switch 2</b><br>
-  <sub>Unofficial homebrew. Not affiliated with Switch 1 rpynx, Ren'Py or Nintendo.</sub>
+  <sub>Unofficial homebrew. Not affiliated with Switch 1 rpynx, Ren'Py or Nintendo.<br/>
+  Icon is modified from Love Ribbon, MIT licence does not apply to icon files. Will be removed at request of copyright holder.</sub>
 </p>
 
 A Nintendo Switch 2 homebrew loader (`.nro`) meant to run legally obtained, DRM-free Ren'Py
@@ -20,14 +21,16 @@ covers and sending games over Wi-Fi from the importer are tested on a Switch 2, 
 
 | Feature | Switch 1 | Switch 2 | Increase |
 |---|---|---|---|
-| Launcher Resolution | 1280x720 | 1920x1080 | **1.5x** Resolution |
+| Launcher Resolution | 1280x720@60hz | 1920x1080@120hz\* | **1.5x** Resolution, **2x** Framerate\* |
 | Handheld Resolution | 1280x720 | 1920x1080 | **1.5x** Resolution |
-| Docked Resolution | 1920x1080 | 3840x2160 | **2x** Resolution |
+| Docked Resolution | 1920x1080 | 3840x2160\*\* | **2x** Resolution |
 | Max Texture Size | 4096x4096 | 8192x8192 | **4x** Pixel Count |
-| Video Framerate* | 30 | 60 | **2x** Frames Per Second |
+| Video Framerate\*\*\* | 30 | 60 | **2x** Framerate |
 | Mouse Mode Support | No | Pending | **None** yet, only rpynx R-stick virtual cursor |
 
-\* Video Framerate when `--optimize` is used
+\* 120hz in handheld only, but currently unlikely to actually achieve >60hz without OC. 4K in launcher while docked is eventual goal.<br/>
+\*\* Currently unverified<br/>
+\*\*\* Video Framerate when `--optimize` is used
 
 ## Download
 
@@ -114,6 +117,7 @@ Full original Switch 1 guide: [rpynx.nixentric.com](https://rpynx.nixentric.com/
 | 7.x | 2.7 | **Unstable Experimental** | The importer's `--recompile` exports a game with `.rpy` sources for Ren'Py 8.5.3.<br>Requires using [unrpa](https://github.com/Lattyware/unrpa) and [unrpyc](https://github.com/CensoredUsername/unrpyc) on a game you own to generate its `.rpy` sources if not present.<br>It is recommended that you delete leftover `.rpyc` prior to recompilation if this method is used.  |
 | ≤ 6.99.14.3 | 2.x | **Unstable Experimental** | Same as 7.x, but less reliable the older the game. A game on SDK 6.99.10 has been tested successfully. |
 | ≤ 6.99.9 | 2.x | **Untested** | Theoretically same as 7.x, but less reliable the older the game. No games using these SDK versions have been tested. |
+
 See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for more information.
 
 ## Build it yourself (macOS Apple Silicon, Linux, or Windows with WSL 2)
