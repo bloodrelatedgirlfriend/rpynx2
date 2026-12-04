@@ -15,32 +15,33 @@
 #include "ui.h"
 
 /* most layout variables increased by 1.5x to account for 720p -> 1080p upgrade */
+#define LAYOUT_SCALE 1.0
+#define ELEMENT_SCALE 1.5 * LAYOUT_SCALE
 #define FONT_SCALE 1.25
-#define ELEMENT_SCALE 1.5
-#define W 1920
-#define H 1080
-#define MARGIN 72
-#define HEADER_H 114
-#define FOOTER_H 96
-#define BODY_Y (HEADER_H + 36)
-#define BODY_H (H - FOOTER_H - 24 - BODY_Y)
-#define COVER_W 330          /* portrait 2:3 like GOG box art; five per row in the grid */
-#define COVER_H 495
-#define BIG_COVER_W 450      /* detail page; the importer writes covers at this size */
-#define BIG_COVER_H 675
+#define W 1920 * LAYOUT_SCALE
+#define H 1080 * LAYOUT_SCALE
+#define MARGIN 72 * LAYOUT_SCALE
+#define HEADER_H 114 * LAYOUT_SCALE
+#define FOOTER_H 96 * LAYOUT_SCALE
+#define BODY_Y (HEADER_H + 36) * LAYOUT_SCALE
+#define BODY_H (H - FOOTER_H - 24 - BODY_Y) * LAYOUT_SCALE
+#define COVER_W 330 * LAYOUT_SCALE          /* portrait 2:3 like GOG box art; five per row in the grid */
+#define COVER_H 495 * LAYOUT_SCALE
+#define BIG_COVER_W 450 * LAYOUT_SCALE      /* detail page; the importer writes covers at this size */
+#define BIG_COVER_H 675 * LAYOUT_SCALE
 /* The focus transition and the fade between screens. Keep them short: the
  * console draws every pixel on the CPU (hardware run 28). */
 #define FOCUS_FADE_MS 120
 #define SCREEN_FADE_MS 150
-#define COVER_MAX_PX (600 * 900)  /* larger JPEGs are not decoded: never rendered above 675p; and steam library_capsule_2x outputs 900p */
-#define GAP 31               /* grid: 5 * 220 + 4 * 21 = 1184, the width between the margins */
-#define ROW_GAP 42           /* row layout: the focused cover grows 12 % into this */
-#define ROW_ROOM 42
-#define ROW_Y (HEADER_H + 30)
-#define ROOM 18              /* space a focused item's outline and scale need */
-#define RADIUS 20            /* covers: well rounded, like cards in a game store */
-#define ICON_PX 39           /* height of a button icon next to text */
-#define TEST_ICON_PX 66      /* controller test */
+#define COVER_MAX_PX (600 * LAYOUT_SCALE * 900 * LAYOUT_SCALE)  /* larger JPEGs are not decoded: never rendered above 675p; and steam library_capsule_2x outputs 900p */
+#define GAP 31 * LAYOUT_SCALE               /* grid: 5 * 220 + 4 * 21 = 1184, the width between the margins */
+#define ROW_GAP 42 * LAYOUT_SCALE           /* row layout: the focused cover grows 12 % into this */
+#define ROW_ROOM 42 * LAYOUT_SCALE
+#define ROW_Y (HEADER_H + 30) * LAYOUT_SCALE
+#define ROOM 18 * LAYOUT_SCALE              /* space a focused item's outline and scale need */
+#define RADIUS 20 * LAYOUT_SCALE            /* covers: well rounded, like cards in a game store */
+#define ICON_PX 39 * LAYOUT_SCALE           /* height of a button icon next to text */
+#define TEST_ICON_PX 66 * LAYOUT_SCALE      /* controller test */
 
 /* OLED dark: pure black, near-black cards with a hairline edge, the accent
  * for focus. Errors are orange-red so they never read as "selected". */
