@@ -181,4 +181,4 @@ jobs:
           
           `renpy-runtime.nro` statically links devkitPro's switch-ffmpeg 7.1, built with `--enable-gpl`, so the runtime as a whole is under the GPL (version 2 or later). Its source: this repository at this tag (the source archives below), built in the pinned devkitPro image (`docker/Dockerfile`); FFmpeg's source is attached (`ffmpeg-7.1.tar.xz`), and devkitPro's build recipe is https://github.com/devkitPro/pacman-packages/tree/master/switch/ffmpeg.
           EOF
-      - run: gh release create "$GITHUB_REF_NAME" assets/* --repo "$GITHUB_REPOSITORY" --title "rpynx ${GITHUB_REF_NAME#v}" --notes-file notes.md
+      - run: gh release create "$GITHUB_REF_NAME" assets/* --repo "$GITHUB_REPOSITORY" --title "rpynx2 ${GITHUB_REF_NAME#v}" --notes-file notes.md
